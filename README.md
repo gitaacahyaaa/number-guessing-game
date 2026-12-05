@@ -2,7 +2,7 @@
 
 A soft, neumorphic number guessing game that runs right in your browser. Guess the secret number before you run out of tries.
 
-**[▶ Play it live]((https://number-guessing-six-red.vercel.app))**
+**[▶ Play it live](https://number-guessing-six-red.vercel.app)**
 
 ## Features
 
