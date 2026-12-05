@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Number Guessing Game</title>
+  <meta name="description" content="Guess the secret number in as few tries as you can." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <main class="game">
+    <header>
+      <h1>Guess the number</h1>
+      <p id="subtitle">I'm thinking of a number between 1 and 100.</p>
+    </header>
+
+    <fieldset class="difficulty" aria-label="Difficulty">
+      <label><input type="radio" name="level" value="easy" /> Easy</label>
+      <label><input type="radio" name="level" value="normal" checked /> Normal</label>
+      <label><input type="radio" name="level" value="hard" /> Hard</label>
+    </fieldset>
+
+    <section class="ruler-wrap" aria-label="Remaining range">
+      <div class="ruler" id="ruler">
+        <div class="zone zone-low" id="zoneLow"></div>
+        <div class="zone zone-live" id="zoneLive"></div>
+        <div class="zone zone-high" id="zoneHigh"></div>
+      </div>
+      <div class="ruler-labels">
+        <span id="minLabel">1</span>
+        <span id="liveLabel">1 – 100</span>
+        <span id="maxLabel">100</span>
+      </div>
+    </section>
+
+    <p class="feedback" id="feedback" role="status" aria-live="polite">Enter your first guess.</p>
+
+    <div class="input-row">
+      <label for="guessInput" class="sr-only">Your guess</label>
+      <input id="guessInput" type="number" inputmode="numeric" placeholder="Your guess" autofocus />
+      <button id="guessBtn" type="button">Guess</button>
+    </div>
+
+    <p class="attempts">Attempts left: <strong id="attemptsLeft">7</strong></p>
+
+    <ul class="history" id="history" aria-label="Your guesses"></ul>
+
+    <footer>
+      <button id="newGameBtn" type="button" class="secondary">New game</button>
+      <p class="best">Best score: <span id="best">–</span></p>
+    </footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+
+</html>

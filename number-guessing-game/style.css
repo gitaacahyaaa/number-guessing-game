@@ -1,0 +1,311 @@
+:root {
+  --bg: #e0e5ec;
+  --ink: #3d4852;
+  --muted: #6b7785;
+  --accent: #6d5dfc;
+  --accent-2: #8b7dff;
+  --win: #1f9d68;
+  --lose: #d1495b;
+  --shadow-dark: #a3b1c6;
+  --shadow-light: #ffffff;
+
+  --raised: 9px 9px 16px var(--shadow-dark), -9px -9px 16px var(--shadow-light);
+  --raised-sm: 5px 5px 10px var(--shadow-dark), -5px -5px 10px var(--shadow-light);
+  --inset: inset 6px 6px 10px var(--shadow-dark), inset -6px -6px 10px var(--shadow-light);
+  --inset-sm: inset 3px 3px 6px var(--shadow-dark), inset -3px -3px 6px var(--shadow-light);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px 16px;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Nunito", "Quicksand", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+/* Main card */
+.game {
+  width: 100%;
+  max-width: 460px;
+  padding: 32px 28px;
+  background: var(--bg);
+  border-radius: 32px;
+  box-shadow: var(--raised);
+}
+
+h1 {
+  margin: 0 0 6px;
+  font-size: clamp(2rem, 7vw, 2.8rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+#subtitle {
+  margin: 0 0 22px;
+  color: var(--muted);
+}
+
+/* Difficulty: raised when idle, pressed in when selected */
+.difficulty {
+  display: flex;
+  gap: 12px;
+  border: 0;
+  padding: 0;
+  margin: 0 0 26px;
+}
+
+.difficulty label {
+  position: relative;
+  flex: 1;
+  text-align: center;
+  padding: 11px 0;
+  cursor: pointer;
+  border-radius: 14px;
+  font-weight: 700;
+  color: var(--muted);
+  background: var(--bg);
+  box-shadow: var(--raised-sm);
+  transition: box-shadow .2s ease, color .2s ease;
+}
+
+.difficulty input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.difficulty label:has(input:checked) {
+  box-shadow: var(--inset-sm);
+  color: var(--accent);
+}
+
+.difficulty label:has(input:focus-visible) {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Ruler: a carved trough, with the live range as a raised accent bar */
+.ruler {
+  display: flex;
+  height: 32px;
+  padding: 6px;
+  border-radius: 16px;
+  background: var(--bg);
+  box-shadow: var(--inset);
+  overflow: hidden;
+}
+
+.zone {
+  height: 100%;
+  transition: width .45s ease;
+}
+
+.zone-low,
+.zone-high {
+  background: transparent;
+}
+
+.zone-live {
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--accent-2), var(--accent));
+  box-shadow: 2px 2px 5px var(--shadow-dark), -2px -2px 5px var(--shadow-light);
+}
+
+.ruler-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+  padding: 0 6px;
+  font-size: .9rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+#liveLabel {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+/* Feedback panel */
+.feedback {
+  min-height: 3.4em;
+  margin: 24px 0 18px;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.25;
+  border-radius: 18px;
+  box-shadow: var(--inset-sm);
+}
+
+.feedback.win {
+  color: var(--win);
+}
+
+.feedback.lose {
+  color: var(--lose);
+}
+
+/* Input + buttons */
+.input-row {
+  display: flex;
+  gap: 14px;
+}
+
+input[type="number"] {
+  flex: 1;
+  min-width: 0;
+  padding: 14px 18px;
+  font: inherit;
+  font-size: 1.2rem;
+  color: var(--ink);
+  background: var(--bg);
+  border: 0;
+  border-radius: 16px;
+  box-shadow: var(--inset-sm);
+}
+
+input[type="number"]::placeholder {
+  color: #9aa5b1;
+}
+
+button {
+  font: inherit;
+  font-weight: 700;
+  padding: 14px 24px;
+  cursor: pointer;
+  border: 0;
+  border-radius: 16px;
+  color: var(--accent);
+  background: var(--bg);
+  box-shadow: var(--raised-sm);
+  transition: box-shadow .15s ease, transform .15s ease;
+}
+
+button:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+button:active:not(:disabled) {
+  box-shadow: var(--inset-sm);
+  transform: none;
+}
+
+button:disabled,
+input:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+button.secondary {
+  color: var(--ink);
+}
+
+button:focus-visible,
+input[type="number"]:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.attempts {
+  margin: 18px 0 0;
+  color: var(--muted);
+}
+
+.attempts strong {
+  color: var(--ink);
+}
+
+/* Guess history chips */
+.history {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 0;
+  margin: 18px 0 0;
+  min-height: 40px;
+}
+
+.history li {
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--bg);
+  box-shadow: var(--raised-sm);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  font-size: .95rem;
+}
+
+.history li.low::after {
+  content: " ↑";
+  color: var(--accent);
+}
+
+.history li.high::after {
+  content: " ↓";
+  color: var(--lose);
+}
+
+.history li.hit {
+  color: var(--win);
+  box-shadow: var(--inset-sm);
+}
+
+/* Footer */
+footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 28px;
+  padding-top: 20px;
+}
+
+.best {
+  margin: 0;
+  color: var(--muted);
+}
+
+.best span {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (max-width: 420px) {
+  .game {
+    padding: 24px 18px;
+    border-radius: 26px;
+  }
+
+  .input-row {
+    gap: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .zone,
+  button,
+  .difficulty label {
+    transition: none;
+  }
+}
