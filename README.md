@@ -30,7 +30,7 @@ A soft, neumorphic number guessing game that runs right in your browser. Guess t
 No installation or build step needed.
 
 ```bash
-git clone https://github.com/USERNAME/number-guessing-game.git
+git clone https://github.com/gitaacahyaaa//number-guessing-game.git
 cd number-guessing-game
 ```
 
